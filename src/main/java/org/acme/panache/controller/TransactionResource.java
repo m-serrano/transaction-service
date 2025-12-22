@@ -12,6 +12,7 @@ import jakarta.ws.rs.core.Response;
 import org.acme.panache.dto.TransferRequest;
 import org.acme.panache.entity.Transaction;
 import org.acme.panache.service.TransactionService;
+import org.eclipse.microprofile.jwt.JsonWebToken;
 
 import java.util.List;
 
@@ -21,9 +22,13 @@ import java.util.List;
 public class TransactionResource {
 
   @Inject
+  JsonWebToken jwt;
+
+  @Inject
   TransactionService service;
 
   @GET
+  @RolesAllowed("ROLE_ADMIN")
   public List<Transaction> get() {
     return Transaction.listAll(Sort.by("timestamp"));
   }

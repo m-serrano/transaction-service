@@ -20,15 +20,15 @@ public class TransactionService {
   @Transactional
   public Uni<Transaction> initiateTransfer(TransferRequest request) {
     Transaction tx = new Transaction();
+    tx.sourceEmail = request.sourceEmail;
     tx.sourceAccountNumber = request.sourceAccount;
     tx.targetAccountNumber = request.targetAccount;
     tx.amount = request.amount;
     tx.status = TransactionStatus.PENDING;
     tx.description = request.description;
-    tx.persist(); // Guardamos en la BD local de transacciones
+    tx.persist();
 
-    // Publicamos evento a Kafka para Account Service
-    TransactionEvent event = new TransactionEvent(tx.transactionId, tx.sourceAccountNumber,
+    TransactionEvent event = new TransactionEvent(tx.transactionId,tx.sourceEmail, tx.sourceAccountNumber,
         tx.targetAccountNumber, tx.amount);
     eventEmitter.send(event);
 

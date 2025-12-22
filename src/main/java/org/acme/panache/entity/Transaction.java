@@ -16,6 +16,7 @@ public class Transaction extends PanacheEntityBase {
   @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
   public String transactionId; // ID único requerido por RF3
 
+  public String sourceEmail;
   public String sourceAccountNumber;
   public String targetAccountNumber;
 
