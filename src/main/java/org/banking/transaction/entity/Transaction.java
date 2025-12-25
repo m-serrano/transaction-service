@@ -15,21 +15,15 @@ public class Transaction extends PanacheEntityBase {
   @GeneratedValue(generator = "UUID")
   @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
   public String transactionId; // ID único requerido por RF3
-
   public String sourceEmail;
   public String sourceAccountNumber;
   public String targetAccountNumber;
-
   @DecimalMin(value = "0.01", message = "El monto debe ser mayor a cero")
   public BigDecimal amount;
-
   public LocalDateTime timestamp;
-
   @Enumerated(EnumType.STRING)
-  public TransactionStatus status; // PENDING, COMPLETED, FAILED
-
+  public TransactionStatus status;
   public String description;
-
   public Transaction() {
     this.timestamp = LocalDateTime.now();
   }

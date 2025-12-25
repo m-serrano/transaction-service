@@ -6,21 +6,22 @@ import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import org.banking.transaction.entity.Transaction;
 import org.banking.transaction.entity.TransactionStatus;
+import org.banking.transaction.dto.TransactionResultEventDto;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 
 import java.math.BigDecimal;
 
 @ApplicationScoped
-public class TransactionResponseConsumer {
+public class TransactionResultConsumer {
   @Inject
-  MeterRegistry registry;
+  private MeterRegistry registry;
 
-  @Incoming("transaction-result") // Escucha de Account Service
+  @Incoming("transaction-result")
   @Transactional
-  public void handleAccountResult(TransactionResultEvent result) {
-    Transaction tx = Transaction.findById(result.transactionId);
+  public void handleTransactionResult(TransactionResultEventDto result) {
+    Transaction tx = Transaction.findById(result.transactionId());
     if (tx != null) {
-      if (result.success) {
+      if (result.success()) {
         tx.status = TransactionStatus.COMPLETED;
         this.recordSucceedTransaction(tx.amount);
       } else {
