@@ -13,6 +13,7 @@ import org.acme.panache.dto.TransferRequest;
 import org.acme.panache.entity.Transaction;
 import org.acme.panache.service.TransactionService;
 import org.eclipse.microprofile.jwt.JsonWebToken;
+import org.jboss.logging.Logger;
 
 import java.util.List;
 
@@ -20,6 +21,8 @@ import java.util.List;
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 public class TransactionResource {
+
+  private static final Logger Log = Logger.getLogger(TransactionResource.class);
 
   @Inject
   JsonWebToken jwt;
@@ -30,6 +33,7 @@ public class TransactionResource {
   @GET
   @RolesAllowed("ROLE_ADMIN")
   public List<Transaction> get() {
+    Log.info("TransactionResource.get - start");
     return Transaction.listAll(Sort.by("timestamp"));
   }
 
@@ -38,6 +42,7 @@ public class TransactionResource {
   @RolesAllowed("ROLE_USER") // Seguridad Sesión 3
   @Transactional
   public Uni<Response> transfer(@Valid TransferRequest request) {
+    Log.info("TransactionResource.transfer - start");
     // Validación: cuentas no pueden ser iguales
     if (request.sourceAccount.equals(request.targetAccount)) {
       return Uni.createFrom().item(Response.status(400).entity("Cuentas idénticas").build());
