@@ -1,4 +1,4 @@
-package org.acme.panache.controller;
+package org.banking.transaction.controller;
 
 import io.quarkus.panache.common.Sort;
 import io.smallrye.mutiny.Uni;
@@ -9,9 +9,9 @@ import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import org.acme.panache.dto.TransferRequest;
-import org.acme.panache.entity.Transaction;
-import org.acme.panache.service.TransactionService;
+import org.banking.transaction.dto.TransferRequest;
+import org.banking.transaction.entity.Transaction;
+import org.banking.transaction.service.TransactionService;
 import org.eclipse.microprofile.jwt.JsonWebToken;
 import org.jboss.logging.Logger;
 

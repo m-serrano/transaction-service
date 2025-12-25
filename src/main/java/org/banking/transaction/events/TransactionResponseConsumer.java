@@ -1,11 +1,11 @@
-package org.acme.panache.events;
+package org.banking.transaction.events;
 
 import io.micrometer.core.instrument.MeterRegistry;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import org.acme.panache.entity.Transaction;
-import org.acme.panache.entity.TransactionStatus;
+import org.banking.transaction.entity.Transaction;
+import org.banking.transaction.entity.TransactionStatus;
 import org.eclipse.microprofile.reactive.messaging.Incoming;
 
 import java.math.BigDecimal;

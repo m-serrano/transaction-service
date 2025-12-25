@@ -1,4 +1,4 @@
-package org.acme.panache.entity;
+package org.banking.transaction.entity;
 
 import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;

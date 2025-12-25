@@ -1,12 +1,12 @@
-package org.acme.panache.service;
+package org.banking.transaction.service;
 
 import io.smallrye.mutiny.Uni;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import org.acme.panache.dto.TransferRequest;
-import org.acme.panache.entity.Transaction;
-import org.acme.panache.entity.TransactionStatus;
+import org.banking.transaction.dto.TransferRequest;
+import org.banking.transaction.entity.Transaction;
+import org.banking.transaction.entity.TransactionStatus;
 import org.eclipse.microprofile.reactive.messaging.Channel;
 import org.eclipse.microprofile.reactive.messaging.Emitter;
 

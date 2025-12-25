@@ -1,4 +1,4 @@
-package org.acme.panache;
+package org.banking.transaction;
 
 import io.quarkus.test.junit.QuarkusTest;
 import io.smallrye.jwt.build.Jwt;

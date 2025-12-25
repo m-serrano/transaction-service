@@ -1,4 +1,4 @@
-package org.acme.panache.service;
+package org.banking.transaction.service;
 
 import java.math.BigDecimal;
 

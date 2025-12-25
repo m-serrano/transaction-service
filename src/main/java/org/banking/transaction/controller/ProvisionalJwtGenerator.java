@@ -1,4 +1,4 @@
-package org.acme.panache.controller;
+package org.banking.transaction.controller;
 
 import io.smallrye.jwt.build.Jwt;
 import io.smallrye.mutiny.Uni;
@@ -8,8 +8,8 @@ import jakarta.validation.Valid;
 import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import org.acme.panache.dto.JwtRequest;
-import org.acme.panache.service.CustomerService;
+import org.banking.transaction.dto.JwtRequest;
+import org.banking.transaction.service.CustomerService;
 
 import java.util.Set;
 

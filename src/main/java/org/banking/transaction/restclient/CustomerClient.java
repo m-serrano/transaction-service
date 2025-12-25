@@ -1,4 +1,4 @@
-package org.acme.panache.restclient;
+package org.banking.transaction.restclient;
 
 
 import io.smallrye.mutiny.Uni;
@@ -6,7 +6,7 @@ import jakarta.ws.rs.GET;
 import jakarta.ws.rs.HeaderParam;
 import jakarta.ws.rs.Path;
 import jakarta.ws.rs.PathParam;
-import org.acme.panache.dto.CustomerDto;
+import org.banking.transaction.dto.CustomerDto;
 import org.eclipse.microprofile.rest.client.inject.RegisterRestClient;
 
 @RegisterRestClient(configKey = "customer-api")

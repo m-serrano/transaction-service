@@ -1,4 +1,4 @@
-package org.acme.panache.events;
+package org.banking.transaction.events;
 
 public class TransactionResultEvent {
   public String transactionId; // ID único requerido por RF3

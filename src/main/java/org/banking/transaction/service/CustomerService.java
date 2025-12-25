@@ -1,10 +1,10 @@
-package org.acme.panache.service;
+package org.banking.transaction.service;
 
 import io.smallrye.mutiny.Uni;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
-import org.acme.panache.dto.CustomerDto;
-import org.acme.panache.restclient.CustomerClient;
+import org.banking.transaction.dto.CustomerDto;
+import org.banking.transaction.restclient.CustomerClient;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 
 @ApplicationScoped

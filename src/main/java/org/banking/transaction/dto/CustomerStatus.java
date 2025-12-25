@@ -1,4 +1,4 @@
-package org.acme.panache.dto;
+package org.banking.transaction.dto;
 
 public enum CustomerStatus {
   ACTIVE,
